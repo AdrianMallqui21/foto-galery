@@ -1,6 +1,7 @@
 from fastapi import APIRouter, FastAPI
 
 from app.routers.photos import router as photos_router
+from app.routers.tags import router as tags_router
 
 app = FastAPI()
 api_router = APIRouter(prefix="/api")
@@ -12,4 +13,5 @@ def health():
 
 
 api_router.include_router(photos_router)
+api_router.include_router(tags_router)
 app.include_router(api_router)
