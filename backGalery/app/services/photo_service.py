@@ -4,7 +4,7 @@ from PIL import Image
 from sqlalchemy.orm import Session
 
 from app.modelos import Photo
-from app.repositories.photo_repository import crear_foto
+from app.repositories.photo_repository import crear_foto, eliminar_foto
 from app.services.cloudinary_client import subir_imagen
 
 
@@ -26,3 +26,13 @@ def subir_y_guardar_foto(db: Session, contenido: bytes) -> Photo:
 
     db.refresh(foto)
     return foto
+
+
+def FotoOTagNoEncontradoError(Exception):
+    pass
+
+
+def borrar_foto(db: Session, photo_id: int) -> None:
+    with db.begin():
+        if not eliminar_foto(db, photo_id):
+            raise FotoOTagNoEncontradoError(photo_id)
