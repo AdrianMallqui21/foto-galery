@@ -3,3 +3,5 @@ sqlalchemy
 psycopg[binary]
 alembic
 python-dotenv
+Pillow
+cloudinary
