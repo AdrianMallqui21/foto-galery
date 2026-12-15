@@ -18,8 +18,11 @@ MAX_BYTES = 5_000_000
 
 
 @router.get("/photos", response_model=list[PhotoResponse])
-def get_photos(db: Annotated[Session, Depends(get_db)]):
-    return listar_fotos(db)
+def get_photos(
+    db: Annotated[Session, Depends(get_db)],
+    tag_id: int | None = None,
+):
+    return listar_fotos(db, tag_id=tag_id)
 
 
 @router.post("/photo", response_model=PhotoResponse, status_code=201)

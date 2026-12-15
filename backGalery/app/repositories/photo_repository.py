@@ -4,9 +4,16 @@ from sqlalchemy.orm import Session
 from app.modelos import Photo, PhotoTag
 
 
-def listar_fotos(db: Session) -> list[Photo]:
-    query = select(Photo).order_by(Photo.id)
-    return list(db.scalars(query))
+def listar_fotos(db: Session, tag_id: int | None = None) -> list[Photo]:
+    consulta = select(Photo)
+
+    if tag_id is not None:
+        consulta = consulta.join(PhotoTag, PhotoTag.photo_id == Photo.id).where(
+            PhotoTag.tag_id == tag_id
+        )
+
+    consulta = consulta.order_by(Photo.id)
+    return list(db.scalars(consulta))
 
 
 def crear_foto(db: Session, public_id: str, secure_url: str) -> Photo:
