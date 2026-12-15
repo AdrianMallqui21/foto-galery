@@ -1,5 +1,5 @@
 from sqlalchemy import ForeignKey
-from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
 
 class Base(DeclarativeBase):
@@ -11,6 +11,10 @@ class Photo(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     cloudinary_public_id: Mapped[str] = mapped_column(unique=True)
     secure_url: Mapped[str] = mapped_column()
+    tags: Mapped[list["Tag"]] = relationship(
+        secondary="photo_tags",
+        viewonly=True,
+    )
 
 
 class Tag(Base):

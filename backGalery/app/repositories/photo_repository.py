@@ -1,11 +1,11 @@
 from sqlalchemy import select, delete
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, selectinload
 
 from app.modelos import Photo, PhotoTag
 
 
 def listar_fotos(db: Session, tag_id: int | None = None) -> list[Photo]:
-    consulta = select(Photo)
+    consulta = select(Photo).options(selectinload(Photo.tags))
 
     if tag_id is not None:
         consulta = consulta.join(PhotoTag, PhotoTag.photo_id == Photo.id).where(
