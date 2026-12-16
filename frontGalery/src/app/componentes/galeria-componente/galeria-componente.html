@@ -1,16 +1,86 @@
-<mat-card class="contenedor-imagen" appearance="outlined">
-  <!-- Imagen subida -->
-  <img mat-card-image src="" alt="imagen-subida">
+@if (error()) {
+  <p role="alert">{{ error() }}</p>
+}
 
-  <!-- Etiquetas de la foto -->
-  <mat-card-content>
-    <mat-chip-set role="list" aria-label="Etiquetas de la foto">
-      <mat-chip role="listitem">Viajes</mat-chip>
-    </mat-chip-set>
-  </mat-card-content>
+@if (cargando()) {
+  <p>Cargando fotos…</p>
+} @else {
+  @for (foto of fotos(); track foto.id) {
+    <mat-card class="contenedor-imagen" appearance="outlined">
+      <!-- Imagen subida -->
+      <img mat-card-image [src]="foto.secure_url" [alt]="'Foto ' + foto.id">
 
-  <!-- Boton de eliminar -->
-  <mat-card-actions>
-    <button matButton="filled">Basic</button>
-  </mat-card-actions>
-</mat-card>
+      <!-- Etiquetas de la foto -->
+      @if (foto.tags.length > 0) {
+        <mat-card-content>
+          <mat-chip-set role="list" aria-label="Etiquetas de la foto">
+            @for (tag of foto.tags; track tag.id) {
+              <mat-chip role="listitem">{{ tag.name }}</mat-chip>
+            }
+          </mat-chip-set>
+        </mat-card-content>
+      }
+
+      <!-- Botones de la foto -->
+      <mat-card-actions class="acciones-foto">
+        <button type="button" matButton="outlined" (click)="eliminarFoto(foto.id)">
+          Eliminar imagen
+        </button>
+
+        <button
+          type="button"
+          matButton="outlined"
+          [disabled]="procesandoTag()"
+          [attr.aria-expanded]="fotoConSelector() === foto.id"
+          (click)="mostrarEtiquetas(foto)"
+        >
+          Agregar etiqueta
+        </button>
+      </mat-card-actions>
+
+      <!-- Etiquetas disponibles para la foto -->
+      @if (fotoConSelector() === foto.id) {
+        @if (tagsDisponibles().length > 0) {
+          <label class="selector-etiqueta">
+            Selecciona una etiqueta
+            <select
+              #selectorTag
+              [disabled]="procesandoTag()"
+              (change)="asignarEtiqueta(foto.id, selectorTag)"
+            >
+              <option value="" disabled selected>Elige una etiqueta</option>
+              @for (tag of tagsDisponibles(); track tag.id) {
+                <option [value]="tag.id">{{ tag.name }}</option>
+              }
+            </select>
+          </label>
+        } @else {
+          <p class="sin-etiquetas">No hay etiquetas disponibles para esta foto.</p>
+        }
+      }
+    </mat-card>
+  } @empty {
+    @if (!error()) {
+      <p>No hay fotos para mostrar.</p>
+    }
+  }
+}
+
+<!-- Botón para agregar una imagen -->
+<input
+  #selectorFoto
+  type="file"
+  accept="image/jpeg,image/png"
+  (change)="subirFoto(selectorFoto)"
+  hidden
+>
+
+<button
+  type="button"
+  matButton="outlined"
+  class="boton-agregar"
+  [disabled]="subiendo()"
+  (click)="selectorFoto.click()"
+>
+  {{ subiendo() ? 'Subiendo imagen…' : 'Agregar imagen' }}
+</button>

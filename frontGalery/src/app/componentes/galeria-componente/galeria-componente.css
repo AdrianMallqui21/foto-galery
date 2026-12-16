@@ -1,0 +1,145 @@
+:host {
+  --tarjeta: #f8fafc;
+  --texto: #0b0b12;
+  --lila: #a78bfa;
+  --violeta: #7c3aed;
+  --gris: #9494a8;
+
+  --fondo: color-mix(in srgb, var(--tarjeta) 94%, var(--lila));
+  --borde: color-mix(in srgb, var(--tarjeta) 72%, var(--gris));
+  --morado: color-mix(in srgb, var(--violeta) 55%, var(--texto));
+  --contorno-boton: color-mix(in srgb, var(--gris) 65%, var(--lila));
+  --fondo-etiqueta: color-mix(in srgb, var(--tarjeta) 78%, var(--lila));
+
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(16px, 4vw, 32px);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding: clamp(16px, 3vw, 28px);
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+/* Mensajes de carga, error y galería vacía */
+:host > p {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+/* Tarjeta de la foto */
+.contenedor-imagen {
+  --mat-card-outlined-container-color: var(--tarjeta);
+  --mat-card-outlined-outline-color: var(--borde);
+  --mat-card-outlined-container-shape: 8px;
+
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 8px;
+  padding: 14px;
+}
+
+/* Imagen subida */
+.contenedor-imagen img[mat-card-image] {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.65;
+  object-fit: cover;
+  border-radius: 5px;
+  background: var(--borde);
+}
+
+/* Etiquetas de la foto */
+.contenedor-imagen mat-card-content {
+  padding: 0;
+}
+
+.contenedor-imagen mat-chip {
+  --mat-chip-container-height: 24px;
+  --mat-chip-container-shape-radius: 999px;
+  --mat-chip-elevated-container-color: var(--fondo-etiqueta);
+  --mat-chip-outline-width: 0px;
+  --mat-chip-label-text-color: var(--morado);
+  --mat-chip-label-text-font: 'IBM Plex Mono', monospace;
+  --mat-chip-label-text-size: 12px;
+}
+
+/* Botón de eliminar al pie de la tarjeta */
+.contenedor-imagen mat-card-actions {
+  min-height: 0;
+  margin-top: auto;
+  padding: 0;
+}
+
+/* Estilo compartido de los botones */
+.contenedor-imagen mat-card-actions button,
+.boton-agregar {
+  width: 100%;
+  min-height: 34px;
+  border: 1px solid var(--contorno-boton);
+  border-radius: 5px;
+  color: var(--morado);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 14px;
+}
+
+/* Botón de agregar debajo de la cuadrícula */
+.boton-agregar {
+  grid-column: 1 / -1;
+  background: var(--tarjeta);
+}
+
+/* Dos columnas en pantallas medianas */
+@media (max-width: 720px) {
+  :host {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Una columna en celulares */
+@media (max-width: 440px) {
+  :host {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.contenedor-imagen .acciones-foto {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.contenedor-imagen .acciones-foto button {
+  min-width: 0;
+  height: 100%;
+  padding: 6px;
+  line-height: 1.2;
+  white-space: normal;
+}
+
+.selector-etiqueta {
+  display: grid;
+  gap: 4px;
+  font-size: 14px;
+}
+
+.selector-etiqueta select {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 34px;
+  padding: 4px 8px;
+  border: 1px solid var(--contorno-boton);
+  border-radius: 5px;
+  background: var(--tarjeta);
+  color: var(--morado);
+  font: inherit;
+}
+
+.sin-etiquetas {
+  margin: 0;
+  font-size: 14px;
+}

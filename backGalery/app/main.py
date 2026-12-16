@@ -1,10 +1,15 @@
 from fastapi import APIRouter, FastAPI
-
+from fastapi.middleware.cors import CORSMiddleware
 from app.routers.photos import router as photos_router
 from app.routers.tags import router as tags_router
 from app.routers.photo_tags import router as pho_tag_router
 
 app = FastAPI()
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:4200"],
+    allow_methods=["GET", "POST", "PUT", "DELETE"],
+)
 api_router = APIRouter(prefix="/api")
 
 
