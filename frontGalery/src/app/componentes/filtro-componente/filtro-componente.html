@@ -1,1 +1,28 @@
-<p>filtro-componente works!</p>
+<!-- Selector de etiquetas -->
+<mat-form-field appearance="outline" subscriptSizing="dynamic">
+  <mat-select
+    aria-label="Filtrar por etiqueta"
+    [value]="tagSeleccionado()"
+    (selectionChange)="tagSeleccionado.set($event.value)"
+  >
+    <mat-option value="">Todas las etiquetas</mat-option>
+
+    @for (tag of tags(); track tag.id) {
+      <mat-option [value]="tag.id">{{ tag.name }}</mat-option>
+    }
+  </mat-select>
+</mat-form-field>
+
+<!-- Botón de buscar -->
+<button type="button" matButton="filled" class="boton-buscar" (click)="aplicarFiltro()">
+  Buscar
+</button>
+
+<!-- Botón de editar etiquetas -->
+<button type="button" matButton="outlined" class="boton-editar" (click)="abrir_dialogo()">
+  Editar etiquetas
+</button>
+
+@if (error()) {
+  <p class="error-filtro" role="alert">{{ error() }}</p>
+}

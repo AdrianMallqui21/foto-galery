@@ -1,0 +1,71 @@
+:host {
+  --superficie: #f8fafc;
+  --morado: #503969;
+  --borde: #b7a8c7;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1.75fr) repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 12px clamp(16px, 5vw, 48px);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding: 16px clamp(16px, 5vw, 48px);
+  background: #ebe7ef;
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+mat-form-field {
+  width: 100%;
+  --mat-form-field-container-height: 40px;
+  --mat-form-field-container-vertical-padding: 10px;
+  --mat-form-field-outlined-outline-color: var(--borde);
+  --mat-form-field-outlined-container-shape: 6px;
+}
+
+mat-select {
+  color: var(--morado);
+  font-family: inherit;
+  font-size: 14px;
+}
+
+button {
+  width: 100%;
+  min-height: 40px;
+  border-radius: 6px;
+  font-family: inherit;
+  text-transform: uppercase;
+}
+
+.boton-buscar {
+  background: var(--morado);
+  color: var(--superficie);
+}
+
+.boton-editar {
+  border-color: var(--borde);
+  background: var(--superficie);
+  color: var(--morado);
+}
+
+.error-filtro {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  :host {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  mat-form-field {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 360px) {
+  :host {
+    grid-template-columns: 1fr;
+  }
+}
