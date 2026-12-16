@@ -1,0 +1,57 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  box-sizing: border-box;
+  min-height: 54px;
+  padding: 10px var(--margen-lateral, 20px);
+  background: #151219;
+  color: #f8fafc;
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.marca-logo {
+  display: block;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+.bienvenida {
+  margin: 0;
+  margin-inline-end: clamp(0px, 8vw, 90px);
+  font-size: 14px;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+@media (max-width: 480px) {
+  .cabecera {
+    column-gap: 12px;
+  }
+
+  .marca,
+  .bienvenida {
+    font-size: 12px;
+  }
+
+  .bienvenida {
+    margin-inline-end: 0;
+  }
+}
