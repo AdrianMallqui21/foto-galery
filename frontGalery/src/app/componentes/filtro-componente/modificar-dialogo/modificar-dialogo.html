@@ -1,1 +1,80 @@
-<p>modificar-dialogo works!</p>
+<!-- Cabecera del diálogo -->
+<div class="cabecera-dialogo">
+  <div class="marca-dialogo">
+    <img class="logo-dialogo" src="logo.svg" alt="logoDampest">
+    <span>DAMPEST LABS</span>
+  </div>
+
+  <h2 mat-dialog-title id="titulo-etiquetas">Editar etiquetas</h2>
+
+  <button
+    type="button"
+    matButton="outlined"
+    class="cerrar-dialogo"
+    (click)="cerrarDialogo()"
+  >
+    Cerrar
+  </button>
+</div>
+
+<mat-dialog-content class="contenido-dialogo">
+  <!-- Listado de etiquetas -->
+  <section class="listado-etiquetas">
+    <h3 id="titulo-listado-etiquetas">Etiquetas registradas</h3>
+
+    <table
+      mat-table
+      [dataSource]="dataSource"
+      matSort
+      aria-labelledby="titulo-listado-etiquetas"
+    >
+      <!-- Columna ID con ordenamiento -->
+      <ng-container matColumnDef="id">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header="id">
+          ID ETIQUETA
+        </th>
+        <td mat-cell *matCellDef="let etiqueta">{{ etiqueta.id }}</td>
+      </ng-container>
+
+      <!-- Columna Nombre -->
+      <ng-container matColumnDef="name">
+        <th mat-header-cell *matHeaderCellDef>Nombre</th>
+        <td mat-cell *matCellDef="let etiqueta">{{ etiqueta.name }}</td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let fila; columns: displayedColumns"></tr>
+    </table>
+  </section>
+
+  <!-- Formulario para registrar una etiqueta -->
+  <section class="registro-etiquetas">
+    <h3>Agregar etiqueta</h3>
+
+    <form (ngSubmit)="registrarEtiqueta()">
+      <mat-form-field appearance="outline" subscriptSizing="dynamic">
+        <mat-label>Nombre de etiqueta</mat-label>
+        <input
+          matInput
+          name="nombreEtiqueta"
+          placeholder="Ej. Naturaleza"
+          [ngModel]="nombreEtiqueta()"
+          (ngModelChange)="nombreEtiqueta.set($event)"
+          required
+        >
+      </mat-form-field>
+
+      <button
+        type="submit"
+        matButton="filled"
+        [disabled]="guardando() || !nombreEtiqueta().trim()"
+      >
+        {{ guardando() ? 'Guardando…' : 'Agregar etiqueta' }}
+      </button>
+    </form>
+
+    @if (error()) {
+      <p role="alert">{{ error() }}</p>
+    }
+  </section>
+</mat-dialog-content>

@@ -1,0 +1,20 @@
+:host {
+  display: block;
+  width: 100%;
+  min-height: 100dvh;
+  background: var(--color-galeria);
+  container: vista-galeria / inline-size;
+
+  --margen-lateral: clamp(16px, 3vw, 28px);
+
+  --color-filtro: #ebe8ee;
+  --color-galeria: #f5f3f7;
+  --color-superficie: #fcfcfd;
+  --color-morado: #59416f;
+  --color-etiqueta: #e7e2ec;
+  --color-fondo-imagen: #ddd8e2;
+  --color-borde-tarjeta: #e7e2ea;
+  --color-borde-selector: #d5d0da;
+  --color-borde-boton: #a496b0;
+
+}

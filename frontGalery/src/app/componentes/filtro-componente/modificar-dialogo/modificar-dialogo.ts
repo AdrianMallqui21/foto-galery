@@ -1,9 +1,93 @@
-import { Component } from '@angular/core';
+import { Component, inject, signal, ViewChild } from '@angular/core';
+import type { OnInit } from '@angular/core';
+import { MatButton } from '@angular/material/button';
+import { MatDialogModule, MatDialogRef } from '@angular/material/dialog';
+import { MatTableDataSource, MatTableModule } from '@angular/material/table';
+
+import type { TagModelo } from '../../../modelos/tag-modelo';
+import { TagServicio } from '../../../servicios/tag-servicio';
+import { MatSort, MatSortHeader } from '@angular/material/sort';
+import { MatFormField, MatInput, MatLabel } from '@angular/material/input';
+import { FormsModule } from '@angular/forms';
+import { finalize } from 'rxjs';
 
 @Component({
-  imports: [],
   selector: 'app-modificar-dialogo',
-  styleUrl: './modificar-dialogo.css',
+  imports: [
+    MatDialogModule,
+    MatTableModule,
+    MatSort,
+    MatSortHeader,
+    MatFormField,
+    MatInput,
+    MatLabel,
+    MatButton,
+    FormsModule,
+  ],
   templateUrl: './modificar-dialogo.html',
+  styleUrl: './modificar-dialogo.css',
 })
-export class ModificarDialogo {}
+export class ModificarDialogo implements OnInit {
+  @ViewChild(MatSort) sort!: MatSort;
+  private readonly tagServicio = inject(TagServicio);
+  private readonly dialogRef = inject(MatDialogRef<ModificarDialogo>);
+  readonly displayedColumns = ['id', 'name'];
+  readonly dataSource = new MatTableDataSource<TagModelo>([]);
+  readonly error = signal('');
+  readonly nombreEtiqueta = signal('');
+  readonly guardando = signal(false);
+
+  ngAfterViewInit(): void {
+    this.dataSource.sort = this.sort;
+  }
+
+  ngOnInit(): void {
+    this.cargarData();
+  }
+
+  private cargarData(): void {
+    this.error.set('');
+
+    this.tagServicio.listarTags().subscribe({
+      next: (tags) => {
+        this.dataSource.data = tags;
+      },
+      error: () => this.error.set('No se pudieron cargar las etiquetas.'),
+    });
+  }
+
+  registrarEtiqueta(): void {
+    const nombre = this.nombreEtiqueta().trim();
+    if (!nombre || this.guardando()) {
+      return;
+    }
+
+    this.error.set('');
+    this.guardando.set(true);
+
+    this.tagServicio
+      .crearTag(nombre)
+      .pipe(finalize(() => this.guardando.set(false)))
+      .subscribe({
+        next: () => {
+          this.nombreEtiqueta.set('');
+          this.cargarData();
+        },
+        error: (respuesta) => {
+          this.error.set(
+            respuesta.status === 409
+              ? 'Ya existe una etiqueta con ese nombre.'
+              : 'No se pudo crear la etiqueta.',
+          );
+        },
+      });
+  }
+
+  OnSubmit(): void {
+    this.registrarEtiqueta();
+  }
+
+  cerrarDialogo(): void {
+    this.dialogRef.close();
+  }
+}

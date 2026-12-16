@@ -1,62 +1,70 @@
 :host {
-  --superficie: #f8fafc;
-  --morado: #503969;
-  --borde: #b7a8c7;
-
   display: grid;
   grid-template-columns: minmax(0, 1.75fr) repeat(2, minmax(0, 1fr));
   align-items: center;
-  gap: 12px clamp(16px, 5vw, 48px);
+  gap: 12px clamp(16px, 4vw, 40px);
   box-sizing: border-box;
   width: 100%;
-  max-width: 1120px;
-  margin-inline: auto;
-  padding: 16px clamp(16px, 5vw, 48px);
-  background: #ebe7ef;
+  padding: 16px var(--margen-lateral, 16px);
+  background: var(--color-filtro);
   font-family: 'Space Grotesk', sans-serif;
 }
 
+/* Selector de etiquetas */
 mat-form-field {
   width: 100%;
+  min-width: 0;
+  border-radius: 6px;
+  background: var(--color-superficie);
+
   --mat-form-field-container-height: 40px;
   --mat-form-field-container-vertical-padding: 10px;
-  --mat-form-field-outlined-outline-color: var(--borde);
+  --mat-form-field-outlined-outline-color: var(--color-borde-selector);
   --mat-form-field-outlined-container-shape: 6px;
 }
 
 mat-select {
-  color: var(--morado);
   font-family: inherit;
   font-size: 14px;
+
+  --mat-select-enabled-trigger-text-color: var(--color-morado);
+  --mat-select-enabled-arrow-color: var(--color-morado);
 }
 
+/* Botones del filtro */
 button {
   width: 100%;
+  min-width: 0;
   min-height: 40px;
+  padding-inline: 12px;
   border-radius: 6px;
   font-family: inherit;
+  line-height: 1.2;
   text-transform: uppercase;
+  white-space: normal;
 }
 
 .boton-buscar {
-  background: var(--morado);
-  color: var(--superficie);
+  background: var(--color-morado);
+  color: var(--color-superficie);
 }
 
 .boton-editar {
-  border-color: var(--borde);
-  background: var(--superficie);
-  color: var(--morado);
+  border: 1px solid var(--color-borde-boton);
+  background: var(--color-superficie);
+  color: var(--color-morado);
 }
 
 .error-filtro {
   grid-column: 1 / -1;
   margin: 0;
+  color: var(--color-texto);
 }
 
-@media (max-width: 600px) {
+/* Selector arriba y botones en la fila inferior */
+@container vista-galeria (max-width: 760px) {
   :host {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   mat-form-field {
@@ -64,8 +72,9 @@ button {
   }
 }
 
-@media (max-width: 360px) {
+/* Controles apilados en móvil */
+@container vista-galeria (max-width: 440px) {
   :host {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }

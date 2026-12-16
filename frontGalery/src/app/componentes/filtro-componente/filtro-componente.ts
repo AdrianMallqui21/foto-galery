@@ -36,8 +36,9 @@ export class FiltroComponente implements OnInit {
 
   abrir_dialogo(): void {
     this.dialog.open(ModificarDialogo, {
-      width: '460px',
+      width: '865px',
       maxWidth: 'calc(100vw - 32px)',
+      autoFocus: 'dialog',
       ariaLabelledBy: 'titulo-etiquetas',
     });
   }

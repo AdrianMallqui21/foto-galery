@@ -1,0 +1,168 @@
+:host {
+  --tinta: #15121a;
+  --fondo: #f3f1f6;
+  --superficie: #f8fafc;
+  --morado: #503969;
+  --lila-suave: #e5dfee;
+  --borde: #c9bdd4;
+
+  display: block;
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--fondo);
+  color: var(--tinta);
+  font-family: 'Space Grotesk', sans-serif;
+  container: dialogo-etiquetas / inline-size;
+}
+
+/* Logo a la izquierda, título al centro y botón a la derecha */
+.cabecera-dialogo {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  grid-template-areas: "marca titulo cerrar";
+  align-items: center;
+  gap: 16px;
+  padding: 14px 28px;
+  background: var(--tinta);
+  color: var(--superficie);
+}
+
+.marca-dialogo {
+  grid-area: marca;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.logo-dialogo {
+  display: block;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+.cabecera-dialogo h2 {
+  grid-area: titulo;
+  margin: 0;
+  padding: 0;
+  color: inherit;
+  font: 600 clamp(22px, 3.5vw, 32px) / 1.2 'Space Grotesk', sans-serif;
+}
+
+.cerrar-dialogo {
+  grid-area: cerrar;
+  justify-self: end;
+  min-height: 44px;
+  border: 1px solid #9985af;
+  border-radius: 10px;
+  color: var(--superficie);
+  font-family: inherit;
+}
+
+/* Tabla a la izquierda y formulario a la derecha */
+.contenido-dialogo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 22px;
+  padding: 28px;
+  color: var(--tinta);
+  font-family: inherit;
+}
+
+.listado-etiquetas {
+  min-width: 0;
+  padding-inline-end: 22px;
+  border-inline-end: 1px solid var(--borde);
+}
+
+.registro-etiquetas {
+  min-width: 0;
+  padding: 22px;
+  border-radius: 16px;
+  background: var(--lila-suave);
+}
+
+.contenido-dialogo h3 {
+  margin: 0 0 16px;
+  color: var(--morado);
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.listado-etiquetas table {
+  width: 100%;
+  table-layout: fixed;
+  border-spacing: 0 8px;
+  background: transparent;
+}
+
+.listado-etiquetas .mat-column-id {
+  width: 38%;
+}
+
+.listado-etiquetas td {
+  padding-block: 8px;
+  background: var(--superficie);
+  border-block: 1px solid var(--borde);
+  overflow-wrap: anywhere;
+}
+
+.listado-etiquetas td:first-child {
+  border-inline-start: 1px solid var(--borde);
+  border-radius: 9px 0 0 9px;
+}
+
+.listado-etiquetas td:last-child {
+  border-inline-end: 1px solid var(--borde);
+  border-radius: 0 9px 9px 0;
+}
+
+.registro-etiquetas form {
+  display: grid;
+  gap: 12px;
+}
+
+.registro-etiquetas mat-form-field {
+  width: 100%;
+  --mat-form-field-outlined-outline-color: var(--morado);
+  --mat-form-field-outlined-container-shape: 10px;
+}
+
+.registro-etiquetas form button {
+  width: 100%;
+  min-height: 48px;
+  border-radius: 9px;
+  font-family: inherit;
+}
+
+.registro-etiquetas form button:not(:disabled) {
+  background: var(--morado);
+  color: var(--superficie);
+}
+
+@container dialogo-etiquetas (max-width: 650px) {
+  .cabecera-dialogo {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "marca cerrar"
+      "titulo titulo";
+    padding: 14px 16px;
+  }
+
+  .marca-dialogo {
+    font-size: 16px;
+  }
+
+  .contenido-dialogo {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 16px;
+  }
+
+  .listado-etiquetas {
+    padding-inline-end: 0;
+    border-inline-end: 0;
+  }
+}
