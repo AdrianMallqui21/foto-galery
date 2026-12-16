@@ -1,6 +1,6 @@
 import { Component, inject, signal, ViewChild } from '@angular/core';
 import type { OnInit } from '@angular/core';
-import { MatButton } from '@angular/material/button';
+import { MatButton, MatIconButton } from '@angular/material/button';
 import { MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 
@@ -10,6 +10,7 @@ import { MatSort, MatSortHeader } from '@angular/material/sort';
 import { MatFormField, MatInput, MatLabel } from '@angular/material/input';
 import { FormsModule } from '@angular/forms';
 import { finalize } from 'rxjs';
+import { MatIcon } from '@angular/material/icon';
 
 @Component({
   selector: 'app-modificar-dialogo',
@@ -23,6 +24,8 @@ import { finalize } from 'rxjs';
     MatLabel,
     MatButton,
     FormsModule,
+    MatIconButton,
+    MatIcon,
   ],
   templateUrl: './modificar-dialogo.html',
   styleUrl: './modificar-dialogo.css',
@@ -31,11 +34,12 @@ export class ModificarDialogo implements OnInit {
   @ViewChild(MatSort) sort!: MatSort;
   private readonly tagServicio = inject(TagServicio);
   private readonly dialogRef = inject(MatDialogRef<ModificarDialogo>);
-  readonly displayedColumns = ['id', 'name'];
+  readonly displayedColumns = ['id', 'name', 'acciones'];
   readonly dataSource = new MatTableDataSource<TagModelo>([]);
   readonly error = signal('');
   readonly nombreEtiqueta = signal('');
   readonly guardando = signal(false);
+  readonly eliminandoId = signal<number | null>(null);
 
   ngAfterViewInit(): void {
     this.dataSource.sort = this.sort;
@@ -89,5 +93,24 @@ export class ModificarDialogo implements OnInit {
 
   cerrarDialogo(): void {
     this.dialogRef.close();
+  }
+
+  eliminarEtiqueta(tagId: number): void {
+    if (this.eliminandoId() !== null || this.guardando()) {
+      return;
+    }
+
+    this.error.set('');
+    this.eliminandoId.set(tagId);
+
+    this.tagServicio
+      .eliminarTag(tagId)
+      .pipe(finalize(() => this.eliminandoId.set(null)))
+      .subscribe({
+        next: () => {
+          this.dataSource.data = this.dataSource.data.filter((etiqueta) => etiqueta.id !== tagId);
+        },
+        error: () => this.error.set('No se pudo eliminar la etiqueta.'),
+      });
   }
 }
