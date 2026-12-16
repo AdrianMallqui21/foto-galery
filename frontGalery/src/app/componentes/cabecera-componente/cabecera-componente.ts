@@ -1,5 +1,4 @@
 import { Component } from '@angular/core';
-import { GaleriaComponente } from '../galeria-componente/galeria-componente';
 
 @Component({
   selector: 'app-cabecera-componente',
