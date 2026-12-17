@@ -62,10 +62,8 @@ Usa `npm ci` para instalar las versiones de `package-lock.json`. La interfaz car
 
 ### 1. Clonar el repositorio
 
-Reemplaza `URL_DEL_REPOSITORIO` por la URL HTTPS de GitHub. El segundo comando entra en la carpeta que Git crea para esta copia.
-
 ```powershell
-git clone URL_DEL_REPOSITORIO fotogaleria-cloud
+git clone https://github.com/AdrianMallqui21/foto-galery.git
 cd fotogaleria-cloud
 ```
 
